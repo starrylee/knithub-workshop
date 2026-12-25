@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { useParams, Navigate, Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import users from "../data/user-list.json";
@@ -6,8 +6,11 @@ import projectsData from "../data/project-list.json";
 import yarnData from "../data/yarn-stash-list.json";
 import patterns from "../data/pattern-list.json";
 import forumPosts from "../data/forum-post-list.json";
+import ProjectBoard from "../components/ProjectBoard";
 
 type Tab = "projects" | "queue" | "stash" | "following";
+// FT-016-US-01：项目 Tab 双视图。选择持久化到 localStorage（见 readStoredView）。
+type ProjectView = "list" | "board";
 
 const statusLabels: Record<string, string> = {
   "in-progress": "进行中",
@@ -25,6 +28,12 @@ export default function NotebookPage() {
   const { currentUser } = useAuth();
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<Tab>((searchParams.get("tab") as Tab) || "projects");
+  const [projectView, setProjectView] = useState<ProjectView>(readStoredView);
+  // FT-016-US-01：切换视图并持久化选择
+  const switchView = (view: ProjectView) => {
+    setProjectView(view);
+    storeView(view);
+  };
   const [newProjectPatternId, setNewProjectPatternId] = useState<string | null>(
     searchParams.get("new")
   );
@@ -187,31 +196,56 @@ export default function NotebookPage() {
                 onDismiss={() => setNewProjectPatternId(null)}
               />
             )}
-            {inProgress.length > 0 && (
-              <section className="mb-10">
-                <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                  进行中的项目
-                </h2>
-                <div className="space-y-4">
-                  {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                </div>
-              </section>
+            <div className="flex gap-2 mb-6" role="group" aria-label="项目视图切换">
+              <button
+                type="button"
+                aria-pressed={projectView === "list"}
+                onClick={() => switchView("list")}
+                className="px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
+                style={viewToggleStyle(projectView === "list")}
+              >
+                列表
+              </button>
+              <button
+                type="button"
+                aria-pressed={projectView === "board"}
+                onClick={() => switchView("board")}
+                className="px-4 py-1.5 rounded-full text-sm font-medium transition-colors"
+                style={viewToggleStyle(projectView === "board")}
+              >
+                看板
+              </button>
+            </div>
+            {projectView === "list" && (
+              <>
+                {inProgress.length > 0 && (
+                  <section className="mb-10">
+                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                      进行中的项目
+                    </h2>
+                    <div className="space-y-4">
+                      {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                    </div>
+                  </section>
+                )}
+                {completed.length > 0 && (
+                  <section>
+                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                      已完成
+                    </h2>
+                    <div className="space-y-4">
+                      {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                    </div>
+                  </section>
+                )}
+                {inProgress.length === 0 && completed.length === 0 && (
+                  <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+                    还没有项目——先去图案库逛逛，挑一个想织的吧。
+                  </p>
+                )}
+              </>
             )}
-            {completed.length > 0 && (
-              <section>
-                <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                  已完成
-                </h2>
-                <div className="space-y-4">
-                  {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                </div>
-              </section>
-            )}
-            {inProgress.length === 0 && completed.length === 0 && (
-              <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
-                还没有项目——先去图案库逛逛，挑一个想织的吧。
-              </p>
-            )}
+            {projectView === "board" && <ProjectBoard projects={userProjects} />}
           </div>
         )}
 
@@ -429,6 +463,35 @@ function ProjectCard({ project, isOwner }: { project: (typeof projectsData)[numb
       </div>
     </div>
   );
+}
+
+// FT-016-US-01：视图记忆。键与取值遵循 tech-design.md「视图记忆」；
+// 首次渲染惰性读取，切换时写入；读写失败（如隐私模式）回落列表视图，不报错。
+const VIEW_STORAGE_KEY = "knithub.notebook.view";
+
+function readStoredView(): ProjectView {
+  try {
+    return localStorage.getItem(VIEW_STORAGE_KEY) === "board" ? "board" : "list";
+  } catch {
+    return "list";
+  }
+}
+
+function storeView(view: ProjectView) {
+  try {
+    localStorage.setItem(VIEW_STORAGE_KEY, view);
+  } catch {
+    // 写入失败不阻断视图切换，本次选择不持久化
+  }
+}
+
+// FT-016-US-01：视图切换按钮的选中/未选中样式
+function viewToggleStyle(active: boolean): CSSProperties {
+  return {
+    background: active ? "var(--primary)" : "var(--card)",
+    color: active ? "var(--primary-foreground)" : "var(--muted-foreground)",
+    border: "1.5px solid var(--border)",
+  };
 }
 
 function NewProjectBanner({ patternId, onDismiss }: { patternId: string; onDismiss: () => void }) {

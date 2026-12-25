@@ -1,0 +1,219 @@
+{
+  "scope": "user_story",
+  "feature_id": "FT-016",
+  "feature_name": "项目 Tab 列表/看板双视图切换",
+  "us_id": "FT-016-US-01",
+  "us_card_path": ".aixcoding/workspace/FT-016/user_stories/FT-016-US-01.md",
+  "story_list_path": ".aixcoding/workspace/FT-016/user_stories/story-list.md",
+  "plan_path": ".aixcoding/workspace/FT-016/changes/FT-016-US-01-列表看板双视图切换与四栏看板-TDD-Plan.md",
+  "base_commit": "6c7aed5279afa1ea48158376d5a487bf98b0b96c",
+  "current_phase": 1,
+  "current_task": "6",
+  "tasks": {
+    "1": {
+      "name": "测试基础设施与列表视图基线",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": [],
+      "ac_refs": ["AC-4"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:12:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试完成，pnpm vitest run 失败（vitest 未安装），测试失败符合预期"
+        },
+        {
+          "timestamp": "2026-12-25T17:14:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：vitest.config.ts + test 脚本 + 测试依赖安装；修复 jsdom 自动 cleanup 缺失后 2/2 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:15:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：测试与配置无坏味道，未改生产代码"
+        },
+        {
+          "timestamp": "2026-12-25T17:15:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 2/2 通过（pnpm test），等待人工确认"
+        }
+      ]
+    },
+    "2": {
+      "name": "视图切换按钮与四栏看板",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["1"],
+      "ac_refs": ["AC-1"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:17:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T2.1~T2.5 完成，5 条全部失败（切换按钮与看板未实现），T1.x 基线仍通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:19:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：新增 ProjectBoard.tsx（四栏配置+按状态进栏），NotebookPage 加视图切换与二选一渲染；7/7 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:20:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "提取 viewToggleStyle 消除两个切换按钮的重复样式对象"
+        },
+        {
+          "timestamp": "2026-12-25T17:20:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 7/7 通过 + tsc --noEmit 无错，等待人工确认"
+        }
+      ]
+    },
+    "3": {
+      "name": "栏头状态名与数量",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["2"],
+      "ac_refs": ["AC-2"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:22:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T3.1~T3.4 完成：T3.2~T3.4 失败（数量徽标未实现）符合预期；T3.1 因任务 2 已实现状态名栏头而直接通过，用例有效，保留作回归守护"
+        },
+        {
+          "timestamp": "2026-12-25T17:24:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：栏头加数量徽标（按 slug 过滤计数）；11/11 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:25:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：栏头结构无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-25T17:25:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 11/11 通过 + tsc 无错，等待人工确认"
+        }
+      ]
+    },
+    "4": {
+      "name": "空栏空状态提示",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["3"],
+      "ac_refs": ["AC-3"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:27:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T4.1~T4.3 完成：T4.1/T4.2 失败（空状态文案未实现）符合预期；T4.3 因看板已完整渲染而直接通过，用例有效，保留作回归守护"
+        },
+        {
+          "timestamp": "2026-12-25T17:29:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：空栏分支渲染「暂无项目」提示；14/14 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:30:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：空栏分支结构清晰，无重复坏味道"
+        },
+        {
+          "timestamp": "2026-12-25T17:30:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 14/14 通过 + tsc 无错，等待人工确认"
+        }
+      ]
+    },
+    "5": {
+      "name": "切回列表恢复原内容",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["4"],
+      "ac_refs": ["AC-4"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:32:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T5.1~T5.3 完成：三条用例立即通过——AC-4 行为已由任务 2 的二选一渲染实现（原列表 JSX 零改动），用例有效，本任务定位为回归守护，不新增生产代码"
+        },
+        {
+          "timestamp": "2026-12-25T17:33:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "无新增实现（行为已由任务 2 覆盖）；17/17 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:33:30+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：列表渲染分支保持原 JSX 未动，无结构变化"
+        },
+        {
+          "timestamp": "2026-12-25T17:34:00+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 17/17 通过，等待人工确认"
+        }
+      ]
+    },
+    "6": {
+      "name": "视图选择持久化",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["5"],
+      "ac_refs": ["AC-5"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-25T17:36:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T6.1~T6.4 完成：T6.1~T6.3 失败（持久化未实现）符合预期；T6.4 因当前代码不读 localStorage 而直接通过，用例有效，保留作边界守护"
+        },
+        {
+          "timestamp": "2026-12-25T17:38:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：readStoredView 惰性读取 + switchView 切换写入，读写均 try/catch 回落 list；21/21 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T17:39:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：持久化三函数职责清晰，无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-25T17:39:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 21/21 通过 + tsc 无错，等待人工确认"
+        }
+      ]
+    }
+  },
+  "last_updated": "2026-12-25T17:39:30+08:00"
+}
