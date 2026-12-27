@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "updated_date": "2026-12-26",
+  "total_steps": 18,
+  "steps": [
+    {
+      "step_text": "用户 \"{persona}\" 已使用用户名 \"{username}\" 和密码 \"{password}\" 登录系统",
+      "step_type": "given",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_login_user",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "该用户名下存在如下项目：",
+      "step_type": "given",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_verify_projects_exist",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "用户正在浏览个人页 \"{path}\"，\"{tab}\" Tab 已打开",
+      "step_type": "given",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_browse_notebook_page",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "用户点击\"{view}\"按钮",
+      "step_type": "when",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_click_view_button",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "页面依次显示四栏：\"{c1}\"、\"{c2}\"、\"{c3}\"、\"{c4}\"",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_board_columns",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "各栏中的项目如下：",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_board_column_projects",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "列表视图的分组标题\"{title}\"不再显示",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_list_group_title_hidden",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "每栏栏头显示的状态名与项目数量如下：",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_column_headers",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "\"{ca}\"与\"{cb}\"两栏显示提示信息\"{hint}\"",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_empty_columns_hint",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "\"{ca}\"与\"{cb}\"两栏的数量均为\"{count}\"",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_empty_columns_count",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "\"{ca}\"与\"{cb}\"两栏正常显示项目卡片，页面不显示错误提示",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_occupied_columns_render",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "用户已点击\"看板\"按钮切换到看板视图",
+      "step_type": "given",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_switch_to_board_view",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "用户点击导航栏\"{label}\"离开个人页",
+      "step_type": "when",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_click_nav_leave_notebook",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "用户点击导航栏\"{label}\"返回个人页",
+      "step_type": "when",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_click_nav_return_notebook",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "四栏看板不再显示",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_board_hidden",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "页面显示分组标题\"{t1}\"与\"{t2}\"",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_list_group_titles",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "\"{group}\"分组显示\"{p1}\"与\"{p2}\"",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_list_group_projects",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "页面仍显示看板视图，依次显示\"{c1}\"、\"{c2}\"、\"{c3}\"、\"{c4}\"四栏",
+      "step_type": "then",
+      "file_path": "steps/project_board_steps.py",
+      "function_name": "step_assert_board_view_persisted",
+      "feature_source": "project-board.feature",
+      "created_date": "2026-12-26",
+      "updated_date": "2026-12-26"
+    }
+  ]
+}
