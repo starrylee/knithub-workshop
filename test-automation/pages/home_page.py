@@ -29,6 +29,14 @@ class HomePage(BasePage):
     # 来源: web-ui/src/components/Navbar.tsx L99-107
     LOGOUT_BUTTON = 'header button:has-text("退出")'
 
+    # 桌面导航链接（nav.hidden.md:flex 内 <Link>，文本即链接名；测试视口
+    # 1920x1080 下 md 断点以上可见。模板参数 {label} 取"首页"/"我的项目"等；
+    # 移动菜单在 div.md:hidden 内且非 nav 元素，本选择器不会误匹配。
+    # "我的项目"登录态 href=/users/:username（Navbar.tsx L30-33），
+    # 未登录点击触发登录弹窗——FT-016 仅在登录态下使用）
+    # 来源: web-ui/src/components/Navbar.tsx L6-12、L54-66
+    NAV_LINK = 'header nav a:text-is("{label}")'
+
     @property
     def url_path(self) -> str:
         """首页 URL 路径。"""
@@ -41,6 +49,10 @@ class HomePage(BasePage):
         """点击导航栏"登录 / 注册"按钮，打开登录弹窗。"""
         self.click(self.LOGIN_ENTRY_BUTTON)
         return self
+
+    def click_nav_link(self, label: str) -> "HomePage":
+        """点击桌面导航链接（如"首页"、"我的项目"）。"""
+        return self.click(self.NAV_LINK.format(label=label))
 
     # ------------------------------------------------------------------
     # 断言（Then 步骤）
