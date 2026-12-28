@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Navigate, Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import ProjectBoard from "../components/ProjectBoard";
 import users from "../data/user-list.json";
 import projectsData from "../data/project-list.json";
 import yarnData from "../data/yarn-stash-list.json";
@@ -9,15 +10,22 @@ import forumPosts from "../data/forum-post-list.json";
 
 type Tab = "projects" | "queue" | "stash" | "following";
 
+// FT-015-US-01（AC-5）：列表/看板视图共用的空态引导文案
+const EMPTY_PROJECTS_HINT = "还没有项目——先去图案库逛逛，挑一个想织的吧。";
+
+// FT-015-US-01（ADR-3）：项目状态四值口径 todo/in_progress/on_hold/done，
+// 与后端规划及演示数据一致；原 queued 键随演示数据迁移删除。
 const statusLabels: Record<string, string> = {
-  "in-progress": "进行中",
-  completed: "已完成",
-  queued: "队列中",
+  todo: "未开始",
+  in_progress: "进行中",
+  on_hold: "搁置",
+  done: "已完成",
 };
 const statusColors: Record<string, string> = {
-  "in-progress": "#C9973A",
-  completed: "#4E7251",
-  queued: "#7A6655",
+  todo: "#8B8178",
+  in_progress: "#C9973A",
+  on_hold: "#7A6655",
+  done: "#4E7251",
 };
 
 export default function NotebookPage() {
@@ -28,6 +36,8 @@ export default function NotebookPage() {
   const [newProjectPatternId, setNewProjectPatternId] = useState<string | null>(
     searchParams.get("new")
   );
+  // FT-015-US-01：项目 Tab 的列表/看板视图，组件内状态（视图记忆属 US-02，不在本故事）
+  const [projectView, setProjectView] = useState<"list" | "board">("list");
 
   // FT-01 兜底（PO 裁定 2026-09-07）：后端真实账号（种子 zhinv / 新注册用户）不在 mock
   // user-list.json 中，个人页以当前登录用户的身份兜底渲染，项目/库存等列表自然为空，
@@ -67,8 +77,8 @@ export default function NotebookPage() {
   // 体系——owner 判定用 username（两个世界一致的主键）保持行为不变
   const isOwner = currentUser?.username === pageUser.username;
   const userProjects = projectsData.filter((p) => p.userId === pageUser.id);
-  const inProgress = userProjects.filter((p) => p.status === "in-progress");
-  const completed = userProjects.filter((p) => p.status === "completed");
+  const inProgress = userProjects.filter((p) => p.status === "in_progress");
+  const completed = userProjects.filter((p) => p.status === "done");
   const userStash = yarnData.filter((y) => y.userId === pageUser.id);
   const followingUsers = users.filter((u) => pageUser.following.includes(u.id));
 
@@ -187,30 +197,73 @@ export default function NotebookPage() {
                 onDismiss={() => setNewProjectPatternId(null)}
               />
             )}
-            {inProgress.length > 0 && (
-              <section className="mb-10">
-                <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                  进行中的项目
-                </h2>
-                <div className="space-y-4">
-                  {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                </div>
-              </section>
-            )}
-            {completed.length > 0 && (
-              <section>
-                <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                  已完成
-                </h2>
-                <div className="space-y-4">
-                  {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                </div>
-              </section>
-            )}
-            {inProgress.length === 0 && completed.length === 0 && (
-              <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
-                还没有项目——先去图案库逛逛，挑一个想织的吧。
-              </p>
+            {/* FT-015-US-01：列表/看板视图切换，仅在「项目」Tab 出现 */}
+            <div className="flex gap-1.5 mb-6">
+              {(
+                [
+                  ["list", "列表"],
+                  ["board", "看板"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  onClick={() => setProjectView(value)}
+                  className="px-3 py-1.5 text-sm rounded-lg border transition-colors"
+                  style={
+                    projectView === value
+                      ? {
+                          background: "var(--primary)",
+                          color: "var(--primary-foreground)",
+                          borderColor: "var(--primary)",
+                        }
+                      : {
+                          background: "var(--card)",
+                          color: "var(--muted-foreground)",
+                          borderColor: "var(--border)",
+                        }
+                  }
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {projectView === "board" ? (
+              userProjects.length === 0 ? (
+                // FT-015-US-01（AC-5）：全局空态引导，与列表视图空态同文案
+                <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+                  {EMPTY_PROJECTS_HINT}
+                </p>
+              ) : (
+                <ProjectBoard projects={userProjects} />
+              )
+            ) : (
+              <>
+                {inProgress.length > 0 && (
+                  <section className="mb-10">
+                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                      进行中的项目
+                    </h2>
+                    <div className="space-y-4">
+                      {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                    </div>
+                  </section>
+                )}
+                {completed.length > 0 && (
+                  <section>
+                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                      已完成
+                    </h2>
+                    <div className="space-y-4">
+                      {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                    </div>
+                  </section>
+                )}
+                {inProgress.length === 0 && completed.length === 0 && (
+                  <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+                    {EMPTY_PROJECTS_HINT}
+                  </p>
+                )}
+              </>
             )}
           </div>
         )}
@@ -401,7 +454,7 @@ function ProjectCard({ project, isOwner }: { project: (typeof projectsData)[numb
             尺码: {project.size} · 针号: {project.needleSize}
           </p>
 
-          {project.status === "in-progress" && (
+          {project.status === "in_progress" && (
             <div className="mb-3">
               <div className="flex justify-between text-xs mb-1" style={{ color: "var(--muted-foreground)" }}>
                 <span>进度</span>

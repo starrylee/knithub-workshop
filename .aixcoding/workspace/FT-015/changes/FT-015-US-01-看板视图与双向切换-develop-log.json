@@ -1,0 +1,245 @@
+{
+  "scope": "user_story",
+  "feature_id": "FT-015",
+  "feature_name": "项目 Tab 列表/四栏看板视图切换",
+  "us_id": "FT-015-US-01",
+  "us_card_path": ".aixcoding/workspace/FT-015/user_stories/FT-015-US-01.md",
+  "story_list_path": ".aixcoding/workspace/FT-015/user_stories/story-list.md",
+  "plan_path": ".aixcoding/workspace/FT-015/changes/FT-015-US-01-看板视图与双向切换-TDD-Plan.md",
+  "base_commit": "a856eb1370845a64f21f705d34635acd6e574a01",
+  "current_phase": 1,
+  "current_task": "5",
+  "tasks": {
+    "1": {
+      "name": "测试基础设施与演示数据四态覆盖",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": [],
+      "ac_refs": ["AC-2"],
+      "status": "completed",
+      "history": [
+        {
+          "timestamp": "2026-12-25T15:22:30+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "用户指令预授权全链路执行（拆解+实现）；新增 vitest 基础设施与数据契约测试 T1.1–T1.3，运行确认 3/3 失败（现有数据仅两种状态，符合预期）"
+        },
+        {
+          "timestamp": "2026-12-25T15:23:23+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现代码：演示数据状态改名四态口径（in_progress/done）并补 proj6（todo）/proj7（on_hold）样例，3/3 测试通过"
+        },
+        {
+          "timestamp": "2026-12-25T15:24:10+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "本任务无生产代码可重构（仅测试配置与演示数据），执行全量回归"
+        },
+        {
+          "timestamp": "2026-12-25T15:24:20+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量测试通过（1 文件 3 用例），重构回归无行为变化"
+        },
+        {
+          "timestamp": "2026-12-25T15:24:25+08:00",
+          "from": "verified",
+          "to": "human_confirming",
+          "reason": "等待人工确认"
+        },
+        {
+          "timestamp": "2026-12-25T15:24:30+08:00",
+          "from": "human_confirming",
+          "to": "completed",
+          "reason": "用户指令预授权全链路执行（拆解+实现），逐任务人工确认并入该指令；如需否决可回退 fixing"
+        }
+      ]
+    },
+    "2": {
+      "name": "看板四栏归类与栏头计数",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["1"],
+      "ac_refs": ["AC-1", "AC-2"],
+      "status": "completed",
+      "history": [
+        {
+          "timestamp": "2026-12-25T15:25:39+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "用户指令预授权全链路执行；新增 T2.1–T2.5，运行确认 ProjectBoard 组件缺失致文件失败（符合预期）"
+        },
+        {
+          "timestamp": "2026-12-25T15:26:02+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现代码：ProjectBoard 四栏归类 + 栏头计数徽标 + 卡片图案名称，8/8 测试全部通过"
+        },
+        {
+          "timestamp": "2026-12-25T15:26:30+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "组件结构已最小；状态常量按设计改动清单保留在各自组件内（不新增共享模块），执行全量回归"
+        },
+        {
+          "timestamp": "2026-12-25T15:26:35+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量测试通过（2 文件 8 用例），重构回归无行为变化"
+        },
+        {
+          "timestamp": "2026-12-25T15:26:40+08:00",
+          "from": "verified",
+          "to": "human_confirming",
+          "reason": "等待人工确认"
+        },
+        {
+          "timestamp": "2026-12-25T15:26:45+08:00",
+          "from": "human_confirming",
+          "to": "completed",
+          "reason": "用户指令预授权全链路执行（拆解+实现），逐任务人工确认并入该指令；如需否决可回退 fixing"
+        }
+      ]
+    },
+    "3": {
+      "name": "只读卡片内容",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["2"],
+      "ac_refs": ["AC-3"],
+      "status": "completed",
+      "history": [
+        {
+          "timestamp": "2026-12-25T15:30:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "用户指令预授权全链路执行；新增 T3.1–T3.5，运行确认 T3.2/T3.3/T3.4 失败（卡片缺状态/进度/日期），T3.1/T3.5 为守护断言先行通过（符合预期）"
+        },
+        {
+          "timestamp": "2026-12-25T15:35:23+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现代码：卡片补状态徽标、进度百分比、最近更新日期，无任何交互元素，13/13 测试全部通过"
+        },
+        {
+          "timestamp": "2026-12-25T15:36:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "卡片结构已最小，无重复可提取（状态常量按设计保留在各自组件），执行全量回归"
+        },
+        {
+          "timestamp": "2026-12-25T15:36:05+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量测试通过（2 文件 13 用例），重构回归无行为变化"
+        },
+        {
+          "timestamp": "2026-12-25T15:36:10+08:00",
+          "from": "verified",
+          "to": "human_confirming",
+          "reason": "等待人工确认"
+        },
+        {
+          "timestamp": "2026-12-25T15:36:15+08:00",
+          "from": "human_confirming",
+          "to": "completed",
+          "reason": "用户指令预授权全链路执行（拆解+实现），逐任务人工确认并入该指令；如需否决可回退 fixing"
+        }
+      ]
+    },
+    "4": {
+      "name": "列表/看板双向切换",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["3"],
+      "ac_refs": ["AC-1", "AC-4"],
+      "status": "completed",
+      "history": [
+        {
+          "timestamp": "2026-12-25T15:44:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "用户指令预授权全链路执行；新增 T4.1–T4.5，运行确认 T4.1–T4.4 失败（无切换控件，旧状态键致列表为空），T4.5 为守护断言先行通过（符合预期）"
+        },
+        {
+          "timestamp": "2026-12-25T15:48:00+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现代码：状态键迁移四态口径（ADR-3）、视图状态 + 列表/看板切换按钮（仅项目 Tab）、按视图渲染 ProjectBoard，18/18 测试全部通过"
+        },
+        {
+          "timestamp": "2026-12-25T15:52:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "提取切换按钮重复 JSX 为映射渲染；基线遗留的未用导入（useEffect/Navigate/ProjectCard.pattern）不属本故事范围，未动"
+        },
+        {
+          "timestamp": "2026-12-25T15:52:00+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "重构后全量回归 18/18 通过，无行为变化"
+        },
+        {
+          "timestamp": "2026-12-25T15:52:30+08:00",
+          "from": "verified",
+          "to": "human_confirming",
+          "reason": "等待人工确认"
+        },
+        {
+          "timestamp": "2026-12-25T15:52:35+08:00",
+          "from": "human_confirming",
+          "to": "completed",
+          "reason": "用户指令预授权全链路执行（拆解+实现），逐任务人工确认并入该指令；如需否决可回退 fixing"
+        }
+      ]
+    },
+    "5": {
+      "name": "空态引导",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["4"],
+      "ac_refs": ["AC-5"],
+      "status": "completed",
+      "history": [
+        {
+          "timestamp": "2026-12-25T15:54:00+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "用户指令预授权全链路执行；新增 T5.1–T5.3，运行确认 T5.1/T5.2 失败（空态无引导），T5.3 为守护断言先行通过（符合预期）"
+        },
+        {
+          "timestamp": "2026-12-25T15:54:16+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现代码：ProjectBoard 空栏显示「本栏暂无项目」、NotebookPage 看板全局空态显示引导文案，21/21 测试全部通过"
+        },
+        {
+          "timestamp": "2026-12-25T15:54:36+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "提取列表/看板共用空态文案为 EMPTY_PROJECTS_HINT 常量，消除重复字符串"
+        },
+        {
+          "timestamp": "2026-12-25T15:54:36+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "重构后全量回归 21/21 通过，无行为变化"
+        },
+        {
+          "timestamp": "2026-12-25T15:55:00+08:00",
+          "from": "verified",
+          "to": "human_confirming",
+          "reason": "等待人工确认"
+        },
+        {
+          "timestamp": "2026-12-25T15:55:05+08:00",
+          "from": "human_confirming",
+          "to": "completed",
+          "reason": "用户指令预授权全链路执行（拆解+实现），逐任务人工确认并入该指令；如需否决可回退 fixing"
+        }
+      ]
+    }
+  },
+  "last_updated": "2026-12-28T15:02:30+08:00"
+}
