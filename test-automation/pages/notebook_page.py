@@ -93,6 +93,24 @@ class NotebookPage(BasePage):
         "已完成": "completed",
     }
 
+    # ------------------------------------------------------------------
+    # FT-016-US-02：停滞项目标记（stall badge）
+    # ------------------------------------------------------------------
+
+    # 停滞徽章（data-testid="stall-badge"；仅「进行中」且停滞的项目卡片渲染）
+    # 来源: web-ui/src/components/ProjectBoard.tsx L105-117
+    STALL_BADGE = '[data-testid="stall-badge"]'
+
+    # 徽章文本 → data-testid 映射（当前仅「停滞」一种徽章）
+    # 来源: web-ui/src/components/ProjectBoard.tsx L105-117
+    BADGE_TEST_IDS = {"停滞": "stall-badge"}
+
+    # 看板项目卡片（按项目名限定到栏内某一张卡片；模板参数 {column} {project}。
+    # 卡片根节点为 div.rounded-lg.p-3，项目名为 p.font-bold.text-sm；
+    # 「最近更新」提示为 p.text-xs，不会误匹配）
+    # 来源: web-ui/src/components/ProjectBoard.tsx L97-104
+    BOARD_CARD = BOARD_COLUMN + ':has(p.font-bold.text-sm:text-is("{project}"))'
+
     @property
     def url_path(self) -> str:
         """路由前缀；实际路径为 /users/:username（由登录跳转进入，不直接导航）。"""
@@ -221,4 +239,45 @@ class NotebookPage(BasePage):
             f"列表「{group_title}」分组项目断言失败（期望 {'、'.join(names)}，"
             f"实际 {'、'.join(actual_names)}）"
         ).is_equal_to(names)
+        return self
+
+    # ------------------------------------------------------------------
+    # 断言（Then 步骤，FT-016-US-02 停滞标记）
+    # ------------------------------------------------------------------
+    def _badge_selector(self, badge: str) -> str:
+        """将徽章文本映射为 data-testid 选择器（未知徽章抛 ValueError）。"""
+        test_id = self.BADGE_TEST_IDS.get(badge)
+        if test_id is None:
+            raise ValueError(
+                f"未知标记：{badge}（当前仅支持：{'、'.join(self.BADGE_TEST_IDS)}）"
+            )
+        return f'[data-testid="{test_id}"]'
+
+    def assert_card_badge_shown(self, column: str, project: str, badge: str) -> "NotebookPage":
+        """断言「column」栏中「project」的卡片显示「badge」标记。
+
+        先断言卡片可见（避免卡片不存在时徽章断言假阳性），再断言徽章
+        可见且文本全等于 badge。
+        """
+        card = self.BOARD_CARD.format(column=column, project=project)
+        self.assert_element_visible(card)
+        badge_selector = card + " " + self._badge_selector(badge)
+        self.assert_element_visible(badge_selector)
+        self.assert_element_text(badge_selector, badge)
+        return self
+
+    def assert_card_badge_hidden(self, column: str, project: str, badge: str) -> "NotebookPage":
+        """断言「column」栏中「project」的卡片不显示「badge」标记。
+
+        先断言卡片可见（避免卡片不存在时假阳性），再断言徽章不可见。
+        """
+        card = self.BOARD_CARD.format(column=column, project=project)
+        self.assert_element_visible(card)
+        badge_selector = card + " " + self._badge_selector(badge)
+        self.assert_element_not_visible(badge_selector)
+        return self
+
+    def assert_no_badge_on_page(self, badge: str) -> "NotebookPage":
+        """断言页面任意位置都不存在「badge」标记（列表视图不做停滞判定）。"""
+        self.assert_element_not_visible(self._badge_selector(badge))
         return self
