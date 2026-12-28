@@ -1,5 +1,5 @@
 // FT-016-US-01：四栏只读看板。栏配置与状态映射遵循 tech-design.md
-// 「四栏配置与状态映射」；停滞标记属 US-02，本组件暂不包含。
+// 「四栏配置与状态映射」。FT-016-US-02：停滞标记（isStalled / STALL_THRESHOLD_DAYS）。
 
 export type ProjectColumnSlug = "todo" | "in-progress" | "on-hold" | "completed";
 
@@ -21,6 +21,21 @@ export const PROJECT_COLUMNS: {
   { slug: "on-hold", label: "暂停中", color: "#6B7A8F" },
   { slug: "completed", label: "已完成", color: "#4E7251" },
 ];
+
+// FT-016-US-02：停滞阈值（天），用户 2026-12-28 确认；仅「进行中」参与判定。
+export const STALL_THRESHOLD_DAYS = 14;
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+// 停滞判定纯函数：距 now 满天数 ≥ 阈值即停滞；lastUpdated 缺失或无法解析不标，避免误标。
+export function isStalled(project: BoardProject, now: Date = new Date()): boolean {
+  if (project.status !== "in-progress") return false;
+  if (!project.lastUpdated) return false;
+  const updated = new Date(project.lastUpdated);
+  if (Number.isNaN(updated.getTime())) return false;
+  const daysSince = Math.floor((now.getTime() - updated.getTime()) / MS_PER_DAY);
+  return daysSince >= STALL_THRESHOLD_DAYS;
+}
 
 export default function ProjectBoard({ projects }: { projects: BoardProject[] }) {
   return (
@@ -75,16 +90,32 @@ export default function ProjectBoard({ projects }: { projects: BoardProject[] })
   );
 }
 
-// 紧凑只读卡片：项目名、进度条（仅进行中）、最近更新日期。不放照片，不响应拖拽。
+// 紧凑只读卡片：项目名、停滞徽章（仅停滞项目）、进度条（仅进行中）、最近更新日期。
+// 不放照片，不响应拖拽。
 function BoardCard({ project }: { project: BoardProject }) {
   return (
     <div
       className="rounded-lg p-3"
       style={{ background: "var(--card)", border: "1.5px solid var(--border)" }}
     >
-      <p className="font-bold text-sm mb-1" style={{ color: "var(--foreground)" }}>
-        {project.patternName}
-      </p>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <p className="font-bold text-sm" style={{ color: "var(--foreground)" }}>
+          {project.patternName}
+        </p>
+        {isStalled(project) && (
+          <span
+            data-testid="stall-badge"
+            className="text-xs font-semibold px-2 py-0.5 rounded-full shrink-0"
+            style={{
+              background: "#9E4B3A22",
+              color: "#9E4B3A",
+              border: "1px solid #9E4B3A44",
+            }}
+          >
+            停滞
+          </span>
+        )}
+      </div>
       {project.status === "in-progress" && typeof project.progress === "number" && (
         <div className="mb-2">
           <div
