@@ -1,0 +1,117 @@
+{
+  "scope": "user_story",
+  "feature_id": "FT-016",
+  "feature_name": "项目 Tab 列表/看板双视图切换",
+  "us_id": "FT-016-US-02",
+  "us_card_path": ".aixcoding/workspace/FT-016/user_stories/FT-016-US-02.md",
+  "story_list_path": ".aixcoding/workspace/FT-016/user_stories/story-list.md",
+  "plan_path": ".aixcoding/workspace/FT-016/changes/FT-016-US-02-停滞项目标记-TDD-Plan.md",
+  "base_commit": "9f11a1797d979ec8ac7156ab8a4e4d8556cd84b2",
+  "current_phase": 1,
+  "current_task": "3",
+  "tasks": {
+    "1": {
+      "name": "停滞判定纯函数 isStalled",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": [],
+      "ac_refs": ["AC-1", "AC-2", "AC-3"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-28T16:17:30+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T1.1~T1.6 完成，pnpm vitest run 6/6 失败（isStalled 未实现），失败符合预期"
+        },
+        {
+          "timestamp": "2026-12-28T16:17:40+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：STALL_THRESHOLD_DAYS=14 常量与 isStalled 纯函数；27/27 测试通过"
+        },
+        {
+          "timestamp": "2026-12-28T16:18:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：实现为最少代码，无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-28T16:19:30+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 27/27 通过 + tsc --noEmit 无错，等待人工确认"
+        }
+      ]
+    },
+    "2": {
+      "name": "看板卡片停滞徽章",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["1"],
+      "ac_refs": ["AC-1", "AC-2", "AC-3"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-28T16:20:30+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T2.1~T2.4 完成：T2.1 失败（停滞徽章未实现）符合预期；T2.2~T2.4 为负向守护，当前无徽章天然通过，用例有效保留作回归守护"
+        },
+        {
+          "timestamp": "2026-12-28T16:20:40+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：BoardCard 调用 isStalled，停滞时渲染「停滞」徽章；31/31 测试通过"
+        },
+        {
+          "timestamp": "2026-12-28T16:21:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：徽章复用现有徽章样式模式，判定位于拥有数据的 BoardCard，无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-28T16:21:10+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 31/31 通过 + tsc --noEmit 无错（与 green 同一代码态），等待人工确认"
+        }
+      ]
+    },
+    "3": {
+      "name": "列表视图不显示停滞标记",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["2"],
+      "ac_refs": ["AC-4"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-28T16:21:40+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T3.1~T3.3 完成：三条用例立即通过——AC-4 行为已由任务 2 的看板徽章与原有列表零改动满足，用例有效，保留作回归守护，不新增生产代码"
+        },
+        {
+          "timestamp": "2026-12-28T16:21:50+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "无新增实现（行为已由任务 2 覆盖）；全量 34/34 测试通过"
+        },
+        {
+          "timestamp": "2026-12-28T16:22:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：列表渲染分支保持原 JSX 未动，无结构变化"
+        },
+        {
+          "timestamp": "2026-12-28T16:22:20+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 34/34 通过 + tsc --noEmit 无错，等待人工确认"
+        }
+      ]
+    }
+  },
+  "last_updated": "2026-12-28T16:23:00+08:00"
+}
