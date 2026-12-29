@@ -22,11 +22,11 @@ Feature: 停滞项目标记
   Background:
     Given 用户 "织女" 已使用用户名 "woolenwhimsy" 和密码 "knit123" 登录系统
     And 该用户名下存在如下项目：
-      | 项目名称                 | 状态   | 最近更新   |
-      | Autumn Ridgeline Sweater | 进行中 | 2024-11-20 |
-      | Linen Stitch Cowl        | 进行中 | 2024-11-18 |
-      | Harbor Heel Socks        | 已完成 | 2024-09-02 |
-      | Snowfield Stranded Hat   | 已完成 | 2024-07-10 |
+      | 项目名称                 | 状态   |
+      | Autumn Ridgeline Sweater | 进行中 |
+      | Linen Stitch Cowl        | 进行中 |
+      | Harbor Heel Socks        | 已完成 |
+      | Snowfield Stranded Hat   | 已完成 |
     And 用户正在浏览个人页 "/users/woolenwhimsy"，"项目" Tab 已打开
 
   # source: web-ui/src/components/ProjectBoard.tsx（BoardCard 调用 isStalled，停滞的进行中项目渲染"停滞"徽章）
