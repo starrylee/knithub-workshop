@@ -7,9 +7,9 @@
 # 登录账号依据: test-automation/features/ui/user-login.feature（种子账号 woolenwhimsy / knit123）
 # 注: 本用户故事无接口改动（tech-design.md「API 设计：无新增、无修改」），故不生成 .api.feature
 # 注: 停滞阈值 14 天（用户 2026-12-28 确认）；仅"进行中"参与停滞判定，其他状态一律不标
-# 未定: AC-2 所需"阈值内有更新的进行中项目"暂无演示样本，本场景项目为假设数据；
-#   是否补演示样本并刷新 lastUpdated 属 tech-design.md「还没定的」第 2 条（由你定，测试代码生成前定）；
-#   不定影响: AC-2 场景无法用真实数据落地，看板演示会把进行中项目全部标停滞
+# 决策（2026-12-29，方案 B）: AC-2 所需"阈值内有更新的进行中项目"演示样本暂不补充。
+#   AC-2 场景依赖的假设项目不在 mock 数据中、运行必失败，故标 @wip，待 FT-02 项目 API 交付后落地；
+#   该行为已由单元测试 T1.4/T2.2（固定时钟）确定性覆盖；运行时用 behave --tags=~@wip 跳过
 
 @FT-016-US-02
 @layer:ui
@@ -36,8 +36,10 @@ Feature: 停滞项目标记
     Then "进行中"栏中 "Autumn Ridgeline Sweater" 的卡片显示标记"停滞"
     And "进行中"栏中 "Linen Stitch Cowl" 的卡片显示标记"停滞"
 
-  # source: web-ui/src/components/ProjectBoard.tsx（isStalled 距今天数小于阈值返回 false）；本场景项目为假设数据，见文件头"未定"
+  # source: web-ui/src/components/ProjectBoard.tsx（isStalled 距今天数小于阈值返回 false）；
+  #   本场景项目为假设数据、不在 mock 数据中，@wip 原因见文件头"决策"
   @AC-2
+  @wip
   Scenario: AC-2 阈值内有更新的进行中项目不标记
     Given 该用户名下存在进行中项目 "Cozy Cloud Cardigan"，最近一次更新在 3 天前（14 天阈值内有更新）
     When 用户点击"看板"按钮
