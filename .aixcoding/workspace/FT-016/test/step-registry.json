@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "updated_date": "2026-12-26",
-  "total_steps": 18,
+  "updated_date": "2026-12-28",
+  "total_steps": 22,
   "steps": [
     {
       "step_text": "用户 \"{persona}\" 已使用用户名 \"{username}\" 和密码 \"{password}\" 登录系统",
@@ -164,6 +164,42 @@
       "feature_source": "project-board.feature",
       "created_date": "2026-12-26",
       "updated_date": "2026-12-26"
+    },
+    {
+      "step_text": "该用户名下存在进行中项目 \"{name}\"，最近一次更新在 {days:d} 天前（{threshold:d} 天阈值内有更新）",
+      "step_type": "given",
+      "file_path": "steps/stalled_project_marking_steps.py",
+      "function_name": "step_verify_recent_in_progress_project",
+      "feature_source": "stalled-project-marking.feature",
+      "created_date": "2026-12-28",
+      "updated_date": "2026-12-28"
+    },
+    {
+      "step_text": "\"{column}\"栏中 \"{project}\" 的卡片显示标记\"{badge}\"",
+      "step_type": "then",
+      "file_path": "steps/stalled_project_marking_steps.py",
+      "function_name": "step_assert_card_badge_shown",
+      "feature_source": "stalled-project-marking.feature",
+      "created_date": "2026-12-28",
+      "updated_date": "2026-12-28"
+    },
+    {
+      "step_text": "\"{column}\"栏中 \"{project}\" 的卡片不显示标记\"{badge}\"",
+      "step_type": "then",
+      "file_path": "steps/stalled_project_marking_steps.py",
+      "function_name": "step_assert_card_badge_hidden",
+      "feature_source": "stalled-project-marking.feature",
+      "created_date": "2026-12-28",
+      "updated_date": "2026-12-28"
+    },
+    {
+      "step_text": "页面不显示标记\"{badge}\"",
+      "step_type": "then",
+      "file_path": "steps/stalled_project_marking_steps.py",
+      "function_name": "step_assert_no_badge_on_page",
+      "feature_source": "stalled-project-marking.feature",
+      "created_date": "2026-12-28",
+      "updated_date": "2026-12-28"
     }
   ]
 }

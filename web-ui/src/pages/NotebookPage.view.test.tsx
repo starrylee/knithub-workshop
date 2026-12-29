@@ -241,3 +241,30 @@ describe("NotebookPage 项目 Tab 视图持久化（任务 6）", () => {
     }
   });
 });
+
+describe("NotebookPage 项目 Tab 停滞标记视图隔离（任务 3）", () => {
+  it("T3.1 列表视图下，页面不出现「停滞」字样", () => {
+    renderNotebookPage();
+    // 演示数据含久未更新的进行中项目，列表视图不得显示停滞标记
+    expect(screen.queryByText("停滞")).toBeNull();
+  });
+
+  it("T3.2 切到看板后，「进行中」栏久未更新的项目卡片带「停滞」徽章", () => {
+    renderNotebookPage();
+    fireEvent.click(screen.getByRole("button", { name: "看板" }));
+    const board = screen.getByTestId("project-board");
+    const inProgressColumn = within(board).getByRole("group", {
+      name: "进行中",
+    });
+    const badges = within(inProgressColumn).queryAllByTestId("stall-badge");
+    expect(badges.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("T3.3 切回列表后，「停滞」徽章消失", () => {
+    renderNotebookPage();
+    fireEvent.click(screen.getByRole("button", { name: "看板" }));
+    fireEvent.click(screen.getByRole("button", { name: "列表" }));
+    expect(screen.queryAllByTestId("stall-badge")).toHaveLength(0);
+    expect(screen.getByRole("heading", { name: "进行中的项目" })).toBeTruthy();
+  });
+});
