@@ -7,6 +7,7 @@ import yarnData from "../data/yarn-stash-list.json";
 import patterns from "../data/pattern-list.json";
 import forumPosts from "../data/forum-post-list.json";
 import ProjectBoard from "../components/ProjectBoard";
+import ProjectEmptyGuide from "../components/ProjectEmptyGuide";
 
 type Tab = "projects" | "queue" | "stash" | "following";
 // FT-016-US-01：项目 Tab 双视图。选择持久化到 localStorage（见 readStoredView）。
@@ -76,6 +77,8 @@ export default function NotebookPage() {
   // 体系——owner 判定用 username（两个世界一致的主键）保持行为不变
   const isOwner = currentUser?.username === pageUser.username;
   const userProjects = projectsData.filter((p) => p.userId === pageUser.id);
+  // FT-018-US-01：空状态引导触发口径——本人主页且名下无项目（tech-design.md「触发判定」）
+  const showEmptyGuide = isOwner && userProjects.length === 0;
   const inProgress = userProjects.filter((p) => p.status === "in-progress");
   const completed = userProjects.filter((p) => p.status === "completed");
   const userStash = yarnData.filter((y) => y.userId === pageUser.id);
@@ -216,36 +219,46 @@ export default function NotebookPage() {
                 看板
               </button>
             </div>
-            {projectView === "list" && (
-              <>
-                {inProgress.length > 0 && (
-                  <section className="mb-10">
-                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                      进行中的项目
-                    </h2>
-                    <div className="space-y-4">
-                      {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                    </div>
-                  </section>
-                )}
-                {completed.length > 0 && (
-                  <section>
-                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
-                      已完成
-                    </h2>
-                    <div className="space-y-4">
-                      {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
-                    </div>
-                  </section>
-                )}
-                {inProgress.length === 0 && completed.length === 0 && (
-                  <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
-                    还没有项目——先去图案库逛逛，挑一个想织的吧。
-                  </p>
-                )}
-              </>
-            )}
-            {projectView === "board" && <ProjectBoard projects={userProjects} />}
+            {/* FT-018-US-01：本人且无项目——空状态引导替换旧文字行 */}
+            {projectView === "list" &&
+              (showEmptyGuide ? (
+                <ProjectEmptyGuide />
+              ) : (
+                <>
+                  {inProgress.length > 0 && (
+                    <section className="mb-10">
+                      <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                        进行中的项目
+                      </h2>
+                      <div className="space-y-4">
+                        {inProgress.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                      </div>
+                    </section>
+                  )}
+                  {completed.length > 0 && (
+                    <section>
+                      <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "Lora, serif", color: "var(--foreground)" }}>
+                        已完成
+                      </h2>
+                      <div className="space-y-4">
+                        {completed.map((proj) => <ProjectCard key={proj.id} project={proj} isOwner={isOwner} />)}
+                      </div>
+                    </section>
+                  )}
+                  {inProgress.length === 0 && completed.length === 0 && (
+                    <p className="text-sm" style={{ color: "var(--muted-foreground)" }}>
+                      还没有项目——先去图案库逛逛，挑一个想织的吧。
+                    </p>
+                  )}
+                </>
+              ))}
+            {/* FT-018-US-01：本人且无项目——看板同样显示引导，不渲染四栏看板 */}
+            {projectView === "board" &&
+              (showEmptyGuide ? (
+                <ProjectEmptyGuide />
+              ) : (
+                <ProjectBoard projects={userProjects} />
+              ))}
           </div>
         )}
 
