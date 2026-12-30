@@ -1,0 +1,142 @@
+{
+  "version": "1.0",
+  "updated_date": "2026-12-30",
+  "total_steps": 15,
+  "steps": [
+    {
+      "step_text": "该用户名下没有项目",
+      "step_type": "given",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_verify_no_projects",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "用户打开个人页 \"{path}\" 的\"{tab}\" Tab",
+      "step_type": "when",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_open_own_notebook_tab",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "用户打开他人个人页 \"{path}\" 的\"{tab}\" Tab",
+      "step_type": "when",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_open_other_notebook_tab",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "用户点击引导块内的\"新建项目\"入口",
+      "step_type": "when",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_click_new_project_entry",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面显示空状态引导块",
+      "step_type": "step",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_empty_guide_visible",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面不显示空状态引导块",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_empty_guide_hidden",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "引导块显示标题\"{title}\"",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_guide_title",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "引导块显示正文\"{body}\"",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_guide_body",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "引导块内含\"新建项目\"入口",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_guide_has_new_project_entry",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "旧空状态文字\"{text}\"不再显示",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_old_empty_text_hidden",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面显示空状态文字\"{text}\"",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_old_empty_text_visible",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面跳转到图案库，地址为\"{path}\"",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_navigated_to_patterns",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面显示标题\"{title}\"",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_page_title",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面不显示错误提示",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_no_error_hint",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    },
+    {
+      "step_text": "页面不显示\"新建项目\"入口",
+      "step_type": "then",
+      "file_path": "steps/project_empty_guide_steps.py",
+      "function_name": "step_assert_no_new_project_entry",
+      "feature_source": "project-empty-guide.feature",
+      "created_date": "2026-12-30",
+      "updated_date": "2026-12-30"
+    }
+  ]
+}
