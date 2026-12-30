@@ -1,0 +1,117 @@
+{
+  "scope": "user_story",
+  "feature_id": "FT-018",
+  "feature_name": "项目 Tab 空状态引导与新建项目入口",
+  "us_id": "FT-018-US-01",
+  "us_card_path": ".aixcoding/workspace/FT-018/user_stories/FT-018-US-01.md",
+  "story_list_path": ".aixcoding/workspace/FT-018/user_stories/story-list.md",
+  "plan_path": ".aixcoding/workspace/FT-018/changes/FT-018-US-01-空状态引导与新建项目入口-TDD-Plan.md",
+  "base_commit": "632b04353e8442cde0452d42da46f26c6186e8bb",
+  "current_phase": 1,
+  "current_task": "3",
+  "tasks": {
+    "1": {
+      "name": "ProjectEmptyGuide 空状态引导块（文案＋新建项目入口）",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": [],
+      "ac_refs": ["AC-1", "AC-2"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-30T09:07:40+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T1.1~T1.3 完成，pnpm vitest run 失败（ProjectEmptyGuide 组件未实现，导入解析失败），失败符合预期"
+        },
+        {
+          "timestamp": "2026-12-30T09:07:55+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：ProjectEmptyGuide 组件（标题/正文文案 + 新建项目入口 Link /patterns + 约定 testid）；37/37 测试通过"
+        },
+        {
+          "timestamp": "2026-12-30T09:08:05+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：实现为最少代码，无重复坏味道，文案归属组件自身，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-30T09:08:10+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 37/37 通过 + tsc --noEmit 无错（与 green 同一代码态），等待人工确认"
+        }
+      ]
+    },
+    "2": {
+      "name": "NotebookPage 列表视图接入：本人无项目见引导，他人页不见",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["1"],
+      "ac_refs": ["AC-1", "AC-4", "AC-5"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-30T09:09:20+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T2.1~T2.4 完成：T2.1 失败（引导未接入页面）符合预期；T2.2~T2.4 为负向守护，当前行为天然满足，用例有效保留作回归守护"
+        },
+        {
+          "timestamp": "2026-12-30T09:09:45+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：showEmptyGuide 触发判定 + 列表分支接入 ProjectEmptyGuide（旧文字行代码内容未动）；41/41 测试通过"
+        },
+        {
+          "timestamp": "2026-12-30T09:09:50+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：触发判定归属拥有 isOwner/userProjects 的 NotebookPage，引导组件无 props 复用，无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-30T09:09:55+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 41/41 通过 + tsc --noEmit 无错（与 green 同一代码态），等待人工确认"
+        }
+      ]
+    },
+    "3": {
+      "name": "NotebookPage 看板视图接入：看板无项目时显示同一引导",
+      "phase": 1,
+      "phase_name": "-",
+      "depends_on": ["2"],
+      "ac_refs": ["AC-3", "AC-4"],
+      "status": "verified",
+      "history": [
+        {
+          "timestamp": "2026-12-30T09:10:40+08:00",
+          "from": "pending",
+          "to": "red",
+          "reason": "新增测试 T3.1~T3.3 完成：T3.1/T3.2 失败（看板分支未接入引导）符合预期；T3.3 为负向守护天然通过，保留作回归守护；同时抽取 woolenwhimsy 登录 fixture 供 T2.4/T3.3 共用"
+        },
+        {
+          "timestamp": "2026-12-30T09:10:55+08:00",
+          "from": "red",
+          "to": "green",
+          "reason": "最少实现：看板分支接入 showEmptyGuide 判定，为真渲染 ProjectEmptyGuide、不渲染 ProjectBoard；44/44 测试通过"
+        },
+        {
+          "timestamp": "2026-12-30T09:11:00+08:00",
+          "from": "green",
+          "to": "refactoring",
+          "reason": "重构审查：触发判定只算一次、两视图分支复用同一组件，无重复坏味道，未做结构调整"
+        },
+        {
+          "timestamp": "2026-12-30T09:11:08+08:00",
+          "from": "refactoring",
+          "to": "verified",
+          "reason": "全量回归 44/44 通过 + tsc --noEmit 无错（与 green 同一代码态），等待人工确认"
+        }
+      ]
+    }
+  },
+  "last_updated": "2026-12-30T09:11:08+08:00"
+}
