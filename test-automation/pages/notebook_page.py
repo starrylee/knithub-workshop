@@ -5,6 +5,8 @@
   Profile Header 渲染 pageUser 的 displayName 与 @username；
   FT-016-US-01 "项目"Tab 列表/看板双视图切换与分组标题）
 - web-ui/src/components/ProjectBoard.tsx（FT-016-US-01 四栏看板）
+- web-ui/src/components/ProjectEmptyGuide.tsx（FT-018-US-01 空状态引导块：
+  标题、正文、「新建项目」入口）
 """
 
 from __future__ import annotations
@@ -281,3 +283,115 @@ class NotebookPage(BasePage):
         """断言页面任意位置都不存在「badge」标记（列表视图不做停滞判定）。"""
         self.assert_element_not_visible(self._badge_selector(badge))
         return self
+
+    # ------------------------------------------------------------------
+    # FT-018-US-01：空状态引导与「新建项目」入口
+    # ------------------------------------------------------------------
+
+    # 空状态引导块根容器（data-testid="project-empty-guide"；
+    # showEmptyGuide = isOwner && userProjects.length === 0 为真时，
+    # 列表/看板两分支均渲染本组件替换原有内容）
+    # 来源: web-ui/src/components/ProjectEmptyGuide.tsx L7-11；
+    #       web-ui/src/pages/NotebookPage.tsx L223-225（列表）、L256-258（看板）
+    EMPTY_GUIDE = '[data-testid="project-empty-guide"]'
+
+    # 引导块标题 h2（"还没有项目"；限定在引导块内，避免与旧空状态文字
+    # "还没有项目——先去图案库逛逛，挑一个想织的吧。"发生子串误命中）
+    # 来源: web-ui/src/components/ProjectEmptyGuide.tsx L12-17
+    EMPTY_GUIDE_TITLE = EMPTY_GUIDE + " h2"
+
+    # 引导块正文 p（"挑一个想织的图案，开始你的第一个编织项目吧。"；
+    # 引导块内唯一 p）
+    # 来源: web-ui/src/components/ProjectEmptyGuide.tsx L18-20
+    EMPTY_GUIDE_BODY = EMPTY_GUIDE + " p"
+
+    # 引导块内「新建项目」入口（Link to="/patterns"，文本"新建项目"）
+    # 来源: web-ui/src/components/ProjectEmptyGuide.tsx L21-31
+    NEW_PROJECT_ENTRY = '[data-testid="empty-guide-new-project"]'
+
+    # 旧空状态文字 p（仅"本人且无项目且不显示引导块"时渲染；用 text-is
+    # 全等匹配完整文字，避免与引导块标题"还没有项目"子串误命中；
+    # 模板参数 {text}）
+    # 来源: web-ui/src/pages/NotebookPage.tsx L248-252
+    OLD_EMPTY_TEXT = 'main p:text-is("{text}")'
+
+    # "找不到该用户"错误块标题（个人页唯一的错误态渲染分支，用于
+    # "页面不显示错误提示"断言）
+    # 来源: web-ui/src/pages/NotebookPage.tsx L66-74
+    USER_NOT_FOUND_TITLE = 'main h2:text-is("找不到该用户")'
+
+    # Tab 栏按钮（文本 = Tab 名 + 数量徽标，用 has-text 子串匹配；
+    # 导航栏"我的项目"为 Link（a 标签）而非 button，不会误命中；
+    # 模板参数 {label}）
+    # 来源: web-ui/src/pages/NotebookPage.tsx L166-187
+    TAB_BUTTON = 'button:has-text("{label}")'
+
+    # "关注动态"Tab 内指向他人个人页的链接（模板参数 {username}；
+    # AuthContext 不持久化，跨用户导航须走 SPA 内部链接而非 page.goto）
+    # 来源: web-ui/src/pages/NotebookPage.tsx L347-363；
+    #       web-ui/src/context/AuthContext.tsx（currentUser 仅 useState）
+    FOLLOWING_USER_LINK = 'a[href="/users/{username}"]'
+
+    # 支持的 Tab 名（与前端 tabs 数组一致）
+    # 来源: web-ui/src/pages/NotebookPage.tsx L94-99
+    TAB_LABELS = ("项目", "队列", "纱线库存", "关注动态")
+
+    # ------------------------------------------------------------------
+    # Action（When 步骤，FT-018-US-01）
+    # ------------------------------------------------------------------
+    def click_tab(self, label: str) -> "NotebookPage":
+        """点击 Tab 栏按钮（label 取"项目"/"队列"/"纱线库存"/"关注动态"）。
+
+        SPA 内部状态切换，不触发整页导航、不丢失登录态。
+        """
+        if label not in self.TAB_LABELS:
+            raise ValueError(
+                f"未知 Tab：{label}（支持：{'、'.join(self.TAB_LABELS)}）"
+            )
+        return self.click(self.TAB_BUTTON.format(label=label))
+
+    def click_following_user_link(self, username: str) -> "NotebookPage":
+        """点击"关注动态"Tab 内指向他人个人页的链接（SPA 导航，保持登录态）。"""
+        return self.click(self.FOLLOWING_USER_LINK.format(username=username))
+
+    def click_new_project_entry(self) -> "NotebookPage":
+        """点击引导块内「新建项目」入口（Link to="/patterns"）。"""
+        return self.click(self.NEW_PROJECT_ENTRY)
+
+    # ------------------------------------------------------------------
+    # 断言（Then 步骤，FT-018-US-01）
+    # ------------------------------------------------------------------
+    def assert_empty_guide_visible(self) -> "NotebookPage":
+        """断言空状态引导块可见。"""
+        return self.assert_element_visible(self.EMPTY_GUIDE)
+
+    def assert_empty_guide_hidden(self) -> "NotebookPage":
+        """断言空状态引导块不显示（showEmptyGuide 为假时不渲染）。"""
+        self.wait_for_hidden(self.EMPTY_GUIDE)
+        return self.assert_element_not_visible(self.EMPTY_GUIDE)
+
+    def assert_guide_title(self, title: str) -> "NotebookPage":
+        """断言引导块标题 h2 全等于 title（限定引导块内，杜绝子串误命中）。"""
+        return self.assert_element_text(self.EMPTY_GUIDE_TITLE, title)
+
+    def assert_guide_body(self, body: str) -> "NotebookPage":
+        """断言引导块正文 p 全等于 body。"""
+        return self.assert_element_text(self.EMPTY_GUIDE_BODY, body)
+
+    def assert_guide_has_new_project_entry(self) -> "NotebookPage":
+        """断言引导块内含可见的「新建项目」入口。"""
+        return self.assert_element_visible(self.NEW_PROJECT_ENTRY)
+
+    def assert_old_empty_text_visible(self, text: str) -> "NotebookPage":
+        """断言旧空状态文字显示（text-is 全等匹配完整文字）。"""
+        return self.assert_element_text(self.OLD_EMPTY_TEXT.format(text=text), text)
+
+    def assert_old_empty_text_hidden(self, text: str) -> "NotebookPage":
+        """断言旧空状态文字不再显示（被引导块替换后从 DOM 卸载）。"""
+        selector = self.OLD_EMPTY_TEXT.format(text=text)
+        self.wait_for_hidden(selector)
+        return self.assert_element_not_visible(selector)
+
+    def assert_no_user_not_found_error(self) -> "NotebookPage":
+        """断言"找不到该用户"错误块不显示（个人页唯一错误态渲染分支）。"""
+        return self.assert_element_not_visible(self.USER_NOT_FOUND_TITLE)

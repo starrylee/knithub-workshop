@@ -1,0 +1,185 @@
+{
+  "version": "1.0",
+  "scope": "feature_file",
+  "feature_file": ".aixcoding/workspace/FT-018/specs/FT-018-US-01/FT-018-US-01.ui.feature",
+  "feature_name": "空状态引导与新建项目入口",
+  "test_project": "./test-automation",
+  "current_scenario": "scn_5",
+  "scenarios": {
+    "scn_1": {
+      "name": "AC-1 本人名下无项目时列表视图显示空状态引导",
+      "tags": ["@FT-018-US-01", "@layer:ui", "@AC-1"],
+      "steps_total": 7,
+      "status": "completed",
+      "tasks": {
+        "pom_NotebookPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/notebook_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:45:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 POM 增量（FT-018-US-01 空状态引导块选择器）"},
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "in_progress", "to": "completed", "reason": "POM 增量生成完成：EMPTY_GUIDE/NEW_PROJECT_ENTRY/OLD_EMPTY_TEXT/TAB_BUTTON 等选择器与方法，全部溯源 ProjectEmptyGuide.tsx / NotebookPage.tsx 源码"}
+          ]
+        },
+        "steps_project_empty_guide": {
+          "artifact_type": "steps",
+          "output_path": "steps/project_empty_guide_steps.py",
+          "depends_on": ["pom_NotebookPage"],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 Step Definitions"},
+            {"timestamp": "2026-12-30T10:02:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step Definitions 生成完成：15 个新 Step 全部实现"}
+          ]
+        }
+      }
+    },
+    "scn_2": {
+      "name": "AC-2 点击\"新建项目\"入口前往图案库",
+      "tags": ["@FT-018-US-01", "@layer:ui", "@AC-2"],
+      "steps_total": 7,
+      "status": "completed",
+      "tasks": {
+        "pom_NotebookPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/notebook_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:45:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 POM 增量（FT-018-US-01 空状态引导块选择器）"},
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "in_progress", "to": "completed", "reason": "POM 增量生成完成：引导块与入口选择器溯源源码"}
+          ]
+        },
+        "pom_PatternsPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/patterns_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 PatternsPage POM（图案库标题断言）"},
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "in_progress", "to": "completed", "reason": "PatternsPage POM 生成完成：PAGE_TITLE 选择器溯源 PatternsPage.tsx L90-92"}
+          ]
+        },
+        "steps_project_empty_guide": {
+          "artifact_type": "steps",
+          "output_path": "steps/project_empty_guide_steps.py",
+          "depends_on": ["pom_NotebookPage", "pom_PatternsPage"],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 Step Definitions"},
+            {"timestamp": "2026-12-30T10:02:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step Definitions 生成完成：含跳转图案库与标题断言 Step"}
+          ]
+        }
+      }
+    },
+    "scn_3": {
+      "name": "AC-3 看板视图显示同一空状态引导",
+      "tags": ["@FT-018-US-01", "@layer:ui", "@AC-3"],
+      "steps_total": 10,
+      "status": "completed",
+      "tasks": {
+        "pom_NotebookPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/notebook_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:45:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 POM 增量（FT-018-US-01 空状态引导块选择器）"},
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "in_progress", "to": "completed", "reason": "POM 增量生成完成：引导块/入口/错误块选择器溯源源码"}
+          ]
+        },
+        "steps_project_empty_guide": {
+          "artifact_type": "steps",
+          "output_path": "steps/project_empty_guide_steps.py",
+          "depends_on": ["pom_NotebookPage"],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 Step Definitions"},
+            {"timestamp": "2026-12-30T10:02:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step Definitions 生成完成：含看板引导与错误提示断言 Step"}
+          ]
+        }
+      }
+    },
+    "scn_4": {
+      "name": "AC-4 名下有项目时内容不变且不显示引导",
+      "tags": ["@FT-018-US-01", "@layer:ui", "@AC-4"],
+      "steps_total": 10,
+      "status": "completed",
+      "tasks": {
+        "pom_NotebookPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/notebook_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:45:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 POM 增量（FT-018-US-01 空状态引导块选择器）"},
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "in_progress", "to": "completed", "reason": "POM 增量生成完成：引导块显隐选择器溯源源码"}
+          ]
+        },
+        "steps_project_empty_guide": {
+          "artifact_type": "steps",
+          "output_path": "steps/project_empty_guide_steps.py",
+          "depends_on": ["pom_NotebookPage"],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 Step Definitions"},
+            {"timestamp": "2026-12-30T10:02:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step Definitions 生成完成：复用 FT-016 分组/四栏断言 Step"}
+          ]
+        }
+      }
+    },
+    "scn_5": {
+      "name": "AC-5 浏览他人主页不显示新建项目入口",
+      "tags": ["@FT-018-US-01", "@layer:ui", "@AC-5"],
+      "steps_total": 5,
+      "status": "completed",
+      "tasks": {
+        "pom_NotebookPage": {
+          "artifact_type": "pom",
+          "output_path": "pages/notebook_page.py",
+          "depends_on": [],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:45:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 POM 增量（FT-018-US-01 空状态引导块选择器）"},
+            {"timestamp": "2026-12-30T09:52:00+08:00", "from": "in_progress", "to": "completed", "reason": "POM 增量生成完成：关注动态用户链接/旧空状态文字选择器溯源源码"}
+          ]
+        },
+        "steps_project_empty_guide": {
+          "artifact_type": "steps",
+          "output_path": "steps/project_empty_guide_steps.py",
+          "depends_on": ["pom_NotebookPage"],
+          "status": "completed",
+          "history": [
+            {"timestamp": "2026-12-30T09:55:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始生成 Step Definitions"},
+            {"timestamp": "2026-12-30T10:02:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step Definitions 生成完成：含他人个人页 SPA 导航 Step"}
+          ]
+        }
+      }
+    }
+  },
+  "common_tasks": {
+    "reuse_analysis": {
+      "artifact_type": "reuse_analysis",
+      "output_path": null,
+      "depends_on": [],
+      "status": "completed",
+      "history": [
+        {"timestamp": "2026-12-30T09:40:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始 Step 复用分析（对照 FT-016 注册表 22 steps）"},
+        {"timestamp": "2026-12-30T09:45:00+08:00", "from": "in_progress", "to": "completed", "reason": "Step 复用分析完成：8 个 Step 复用自 project_board_steps.py（登录/项目存在性校验/个人页浏览/视图切换/四栏顺序/看板卸载/分组标题/分组项目），15 个新 Step 待生成"}
+      ]
+    },
+    "registry_update": {
+      "artifact_type": "registry_update",
+      "output_path": ".aixcoding/workspace/FT-018/test/step-registry.json",
+      "depends_on": [],
+      "status": "completed",
+      "history": [
+        {"timestamp": "2026-12-30T10:02:00+08:00", "from": "pending", "to": "in_progress", "reason": "开始追加 Step 条目到注册表"},
+        {"timestamp": "2026-12-30T10:05:00+08:00", "from": "in_progress", "to": "completed", "reason": "注册表更新完成：追加 15 个 Step，total_steps=15"}
+      ]
+    }
+  },
+  "completed_scenarios": 5,
+  "total_scenarios": 5,
+  "last_updated": "2026-12-30T10:05:00+08:00"
+}
