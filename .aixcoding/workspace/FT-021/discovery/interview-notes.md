@@ -35,5 +35,4 @@
 
 ## 待澄清
 
-- Q1 状态存本地还是后端（你定，拆分故事前）。
-- Q2 手机触屏是否支持拖拽（你定，拆分故事前）。
+- 无。原 Q1、Q2 已于 2027-01-02 拍板，决策记录见 [business-requirements.md](business-requirements.md)「还没定」节。
